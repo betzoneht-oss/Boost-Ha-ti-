@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Boost Ayiti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#19263a;--line:#26364d;--txt:#f4f7fb;--muted:#9aabc0;--blue:#3984f7;--cyan:#21c4d8;--green:#20bd83;--red:#ef6262;--gold:#f4bd4f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0c1525,#0a101b);color:var(--txt);font-family:Inter,system-ui,Arial,sans-serif;padding-bottom:86px}
+.topline{height:30px;background:#17294a;overflow:hidden;white-space:nowrap;display:flex;align-items:center;border-bottom:1px solid var(--line);font-size:11px;color:#dbeafe;font-weight:700}
+.marquee{display:inline-block;padding-left:100%;animation:move 19s linear infinite}@keyframes move{to{transform:translateX(-100%)}}
+header{position:sticky;top:0;z-index:5;background:#111c2cF2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--cyan)}.flag{font-size:18px;margin-right:5px}
+.balance{border:1px solid #1c9e78;background:#103b35;color:#7cf0c4;border-radius:30px;padding:9px 12px;font-weight:800;font-size:12px}
+main{max-width:680px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 8px 26px #0002}
+h1{font-size:23px;margin:0 0 7px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.platform{padding:15px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;text-align:left;color:var(--txt);cursor:pointer}
+.platform b{display:block;font-size:14px;margin:8px 0 3px}.platform small{color:var(--muted);font-size:11px}.emoji{font-size:25px}
+.service{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.price{color:#6fe2b6;font-weight:800;font-size:13px;white-space:nowrap}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.green{background:#138b66}.btn.ghost{background:#25364e}.btn.red{background:#a83b46}.btn.full{width:100%}
+input,select,textarea{width:100%;background:#0c1727;border:1px solid #30435e;border-radius:10px;padding:12px;color:white;font:inherit;font-size:13px;outline:none;margin:5px 0 12px}input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{font-size:12px;color:#bdcadd;font-weight:600}.row{display:flex;gap:9px}.row>*{flex:1}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:fixed;bottom:0;left:0;right:0;padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));background:#101a2bf5;border-top:1px solid var(--line);z-index:8;backdrop-filter:blur(12px)}
+.tab{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:700;padding:7px 2px;border-radius:9px}.tab.active{background:#203b62;color:white}.tab i{display:block;font-size:17px;font-style:normal;margin-bottom:3px}
+.hidden{display:none!important}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#4b3b19;color:#ffd777;font-weight:700}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.auth{max-width:440px;margin:25px auto}.notice{padding:11px;border-radius:10px;background:#172c47;color:#cfe5ff;font-size:12px;line-height:1.6;margin:10px 0}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modalbox{width:100%;max-width:500px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.close{float:right;background:#26364d;color:white;border:0;border-radius:8px;padding:6px 10px}.toast{position:fixed;top:42px;left:12px;right:12px;z-index:30;background:#176b50;padding:13px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px #0008}.toast.err{background:#9d3945}
+@media(min-width:600px){.modal{align-items:center}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="topline"><div class="marquee">🇭🇹 BOOST AYITI • @stephan🍷 &amp; truealpha — best promoteur • BOOST AYITI • @stephan🍷 &amp; truealpha — best promoteur •</div></div>
+<header id="header" class="hidden"><div class="brand"><span class="flag">🇭🇹</span>BOOST <span>AYITI</span></div><button class="balance" onclick="openRecharge()">GDS <span id="balance">0</span>　＋</button></header>
+<main>
+<section id="auth" class="auth card">
+ <h1>Bienvenue sur <span style="color:var(--cyan)">Boost Ayiti</span> 🇭🇹</h1><p class="muted">Développez votre présence sur les réseaux sociaux.</p>
+ <div class="notice">Connectez-vous ou créez votre compte pour commander un service.</div>
+ <label>Nom complet</label><input id="authName" placeholder="Votre nom">
+ <label>Adresse e-mail</label><input id="authEmail" type="email" placeholder="nom@exemple.com">
+ <label>Mot de passe</label><input id="authPassword" type="password" placeholder="Minimum 6 caractères">
+ <button class="btn full" onclick="signUp()">Créer un compte</button>
+ <button class="btn ghost full" style="margin-top:8px" onclick="signIn()">Se connecter</button>
+ <button class="btn ghost full" style="margin-top:8px" onclick="googleLogin()">Continuer avec Google</button>
+ <button class="btn ghost full" style="margin-top:8px" onclick="forgotPassword()">Mot de passe oublié ?</button>
+ <p class="muted" style="text-align:center;margin-top:13px">En créant un compte, vous acceptez les conditions d’utilisation.</p>
+</section>
+<section id="app" class="hidden">
+ <div id="home">
+  <div class="card"><h1>Boostez vos réseaux 🚀</h1><p class="muted">Choisissez une plateforme et découvrez les services disponibles.</p><div class="grid">
+   <button class="platform" onclick="showPlatform('WhatsApp')"><span class="emoji">🟢</span><b>WhatsApp</b><small>Chaînes • Votes</small></button>
+   <button class="platform" onclick="showPlatform('TikTok')"><span class="emoji">🎵</span><b>TikTok</b><small>Followers • Likes</small></button>
+   <button class="platform" onclick="showPlatform('Instagram')"><span class="emoji">📸</span><b>Instagram</b><small>Followers • Likes</small></button>
+   <button class="platform" onclick="showPlatform('Facebook')"><span class="emoji">🔵</span><b>Facebook</b><small>Followers</small></button>
+  </div></div>
+  <div class="card"><h2>Services disponibles</h2><div id="services"></div></div>
+ </div>
+ <div id="orders" class="hidden card"><h2>Mes commandes</h2><div id="orderList" class="muted">Aucune commande pour le moment.</div></div>
+ <div id="wallet" class="hidden">
+  <div class="card"><h2>Mon portefeuille</h2><div style="font-size:28px;font-weight:800;color:#70e4b8"><span id="walletBalance">0</span> GDS</div><p class="muted">Solde disponible</p><button class="btn green full" onclick="openRecharge()">＋ Recharger mon wallet</button><button class="btn ghost full" style="margin-top:8px" onclick="openWithdraw()">Demander un retrait</button></div>
+  <div class="card"><h2>Historique des transactions</h2><div id="txList" class="muted">Aucune transaction.</div></div>
+ </div>
+ <div id="profile" class="hidden card"><h2>Mon profil</h2><p class="muted" id="profileEmail"></p><label>Nom</label><input id="profileName"><label>Langue</label><select id="language" onchange="setLanguage(this.value)"><option value="fr">Français</option><option value="ht">Kreyòl</option></select><button class="btn full" onclick="saveProfile()">Enregistrer</button><button class="btn red full" style="margin-top:9px" onclick="logout()">Se déconnecter</button></div>
+</section>
+</main>
+<nav id="nav" class="tabs hidden"><button class="tab active" onclick="tab('home',this)"><i>⌂</i>Accueil</button><button class="tab" onclick="tab('orders',this)"><i>▤</i>Commandes</button><button class="tab" onclick="tab('wallet',this)"><i>◉</i>Wallet</button><button class="tab" onclick="tab('profile',this)"><i>♙</i>Profil</button></nav>
+<div id="modal" class="modal hidden"><div class="modalbox"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div><div id="toast" class="toast hidden"></div>
+<script>
+/* CONFIGURATION : remplacez ces deux valeurs par celles de Supabase. */
+const SUPABASE_URL = "VOTRE_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "VOTRE_SUPABASE_ANON_KEY";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("VOTRE_") && !SUPABASE_KEY.includes("VOTRE_");
+const sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
+let currentUser=null, selectedPlatform="WhatsApp", lang="fr";
+const catalog=[
+ ["WhatsApp","1K Followers Chaîne WhatsApp",1500,"Lien de votre chaîne WhatsApp"],["WhatsApp","10K Followers Chaîne WhatsApp",5000,"Lien de votre chaîne WhatsApp"],["WhatsApp","500 Votes WhatsApp",750,"Lien du post ou sondage WhatsApp"],["WhatsApp","1K Votes WhatsApp",1500,"Lien du post ou sondage WhatsApp"],
+ ["TikTok","1K Followers TikTok",1500,"Lien de votre profil TikTok"],["TikTok","10K Followers TikTok",5000,"Lien de votre profil TikTok"],["TikTok","1K Likes TikTok",1500,"Lien de votre vidéo TikTok"],["TikTok","10K Likes TikTok",7500,"Lien de votre vidéo TikTok"],
+ ["Instagram","1K Followers Instagram",1500,"Lien de votre profil Instagram"],["Instagram","10K Followers Instagram",5000,"Lien de votre profil Instagram"],["Instagram","1K Likes Instagram",1500,"Lien de votre publication Instagram"],["Instagram","10K Likes Instagram",7500,"Lien de votre publication Instagram"],
+ ["Facebook","1K Followers Facebook",1500,"Lien de votre page ou profil Facebook"],["Facebook","10K Followers Facebook",5000,"Lien de votre page ou profil Facebook"]
+];
+function toast(msg,err=false){let t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(err?' err':'');setTimeout(()=>t.classList.add('hidden'),3200)}
+function showApp(user){currentUser=user;document.getElementById('auth').classList.add('hidden');['header','app','nav'].forEach(x=>document.getElementById(x).classList.remove('hidden'));document.getElementById('profileEmail').textContent=user.email||'';document.getElementById('profileName').value=user.user_metadata?.full_name||user.user_metadata?.name||'';loadData();renderServices()}
+async function signUp(){if(!sb)return toast('Configurez Supabase avant de créer un compte.',true);let email=val('authEmail'),password=val('authPassword'),name=val('authName');if(!email||password.length<6||!name)return toast('Remplissez les champs. Mot de passe : 6 caractères minimum.',true);let {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)return toast(error.message,true);toast('Inscription envoyée. Vérifiez votre e-mail si nécessaire.');if(data.session)showApp(data.user)}
+async function signIn(){if(!sb)return toast('Configurez Supabase avant de vous connecter.',true);let {data,error}=await sb.auth.signInWithPassword({email:val('authEmail'),password:val('authPassword')});if(error)return toast(error.message,true);showApp(data.user)}
+async function googleLogin(){if(!sb)return toast('Configurez Supabase avant Google OAuth.',true);let {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)toast(error.message,true)}
+async function forgotPassword(){if(!sb)return toast('Configurez Supabase avant cette fonction.',true);let email=val('authEmail');if(!email)return toast('Entrez votre e-mail.',true);let {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});toast(error?error.message:'Si le compte existe, un e-mail de réinitialisation sera envoyé.',!!error)}
+async function logout(){if(sb)await sb.auth.signOut();currentUser=null;location.reload()}
+function val(id){return document.getElementById(id).value.trim()}
+function tab(id,el){['home','orders','wallet','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='orders')loadOrders();if(id==='wallet')loadWallet()}
+function showPlatform(p){selectedPlatform=p;renderServices();document.getElementById('services').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderServices(){let list=catalog.filter(x=>x[0]===selectedPlatform);document.getElementById('services').innerHTML='<div class="row" style="flex-wrap:wrap;margin-bottom:10px">'+['WhatsApp','TikTok','Instagram','Facebook'].map(p=>`<button class="btn ${p===selectedPlatform?'':'ghost'}" style="flex:1;padding:8px" onclick="selectedPlatform='${p}';renderServices()">${p}</button>`).join('')+'</div>'+list.map((x,i)=>`<div class="service"><div><h3>${x[1]}</h3><div class="price">${x[2].toLocaleString('fr-FR')} GDS</div></div><button class="btn" onclick="order(${catalog.indexOf(x)})">Commander</button></div>`).join('')}
+function openModal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function order(i){let x=catalog[i];openModal(`<h2>Nouvelle commande</h2><p class="muted">${x[1]} — ${x[2].toLocaleString('fr-FR')} GDS</p><label>${x[3]}</label><input id="orderLink" placeholder="https://..." type="url"><button class="btn full" onclick="submitOrder(${i})">Confirmer la commande</button>`)}
+async function submitOrder(i){if(!sb)return toast('Supabase n’est pas configuré.',true);let x=catalog[i],link=val('orderLink');if(!link.startsWith('http'))return toast('Entrez un lien valide.',true);let {error}=await sb.from('orders').insert({user_id:currentUser.id,plateforme:x[0],service:x[1],lien:link,quantite:parseInt(x[1]),prix:x[2],statut:'attente'});if(error)return toast(error.message,true);closeModal();toast('Commande envoyée. Statut : En attente.');loadOrders()}
+function openRecharge(){openModal(`<h2>Recharger mon wallet</h2><p class="muted">Effectuez le paiement manuellement via MonCash ou NatCash. Envoyez ensuite votre demande avec la référence du paiement. Le solde sera crédité après vérification par l’administration.</p><label>Méthode</label><select id="payMethod"><option>MonCash</option><option>NatCash</option></select><label>Montant (GDS)</label><input id="payAmount" type="number" min="1" placeholder="Ex. 500"><label>Numéro utilisé pour le paiement</label><input id="payNumber" placeholder="3xxx-xxxx"><label>Référence / preuve du paiement</label><input id="payReference" placeholder="Référence de transaction ou lien de preuve"><button class="btn green full" onclick="submitRecharge()">Envoyer ma demande</button>`)}
+async function submitRecharge(){if(!sb)return toast('Supabase n’est pas configuré.',true);let amount=Number(val('payAmount'));if(!Number.isFinite(amount)||amount<=0||!val('payNumber'))return toast('Vérifiez le montant et le numéro.',true);let {error}=await sb.from('recharges').insert({user_id:currentUser.id,montant:amount,methode:val('payMethod'),numero:val('payNumber'),reference:val('payReference'),statut:'attente'});if(error)return toast(error.message,true);closeModal();toast('Demande envoyée. Votre wallet sera crédité après validation.');loadWallet()}
+function openWithdraw(){openModal(`<h2>Demander un retrait</h2><p class="muted">Le retrait sera traité manuellement par l’administration après vérification.</p><label>Montant (GDS)</label><input id="withdrawAmount" type="number" min="1"><label>Méthode</label><select id="withdrawMethod"><option>MonCash</option><option>NatCash</option></select><label>Numéro de réception</label><input id="withdrawNumber" placeholder="3xxx-xxxx"><button class="btn full" onclick="toast('Le retrait sécurisé doit être activé par la fonction serveur/RPC.',true)">Envoyer la demande</button>`)}
+async function loadData(){if(!sb)return;let {data,error}=await sb.from('profiles').select('balance,full_name').eq('id',currentUser.id).maybeSingle();if(!error&&data){document.getElementById('balance').textContent=Number(data.balance||0).toLocaleString('fr-FR');document.getElementById('walletBalance').textContent=Number(data.balance||0).toLocaleString('fr-FR');if(data.full_name)document.getElementById('profileName').value=data.full_name}}
+async function loadWallet(){await loadData();if(!sb)return;let {data,error}=await sb.from('transactions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30);document.getElementById('txList').innerHTML=error?'Impossible de charger l’historique.':(data?.length?data.map(t=>`<div class="item">${t.type||'Transaction'} <span class="pill">${t.statut||''}</span><br><b>${t.montant||0} GDS</b></div>`).join(''):'Aucune transaction.')}
+async function loadOrders(){if(!sb)return;let {data,error}=await sb.from('orders').select('id,service,prix,statut,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);document.getElementById('orderList').innerHTML=error?'Impossible de charger les commandes.':(data?.length?data.map(o=>`<div class="item"><b>${o.service}</b><br><span class="muted">${o.prix} GDS</span>　<span class="pill">${o.statut}</span></div>`).join(''):'Aucune commande pour le moment.')}
+async function saveProfile(){if(!sb)return toast('Supabase n’est pas configuré.',true);let {error}=await sb.from('profiles').upsert({id:currentUser.id,full_name:val('profileName')});toast(error?error.message:'Profil mis à jour.',!!error)}
+function setLanguage(v){lang=v;toast(v==='ht'?'Lang Kreyòl chwazi. Tradiksyon konplè ap vini.':'Langue française sélectionnée.')}
+if(sb){sb.auth.getSession().then(({data})=>{if(data.session)showApp(data.session.user)});sb.auth.onAuthStateChange((event,session)=>{if(session&&!currentUser)showApp(session.user)})}
+</script>
+</body></html>
+  
