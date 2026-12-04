@@ -313,7 +313,6 @@
         }
     .notice{background:#172c47;color:#cfe5ff;padding:11px;border-radius:8px;font-size:12px;line-height:1.5}.auth-box{max-width:460px;margin:20px auto}.auth-box .btn{margin-top:8px}
     </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -345,7 +344,7 @@
             <h2>Bienvenue sur <span style="color:var(--accent)">BOOST AYITI</span> 🇭🇹</h2>
             <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:18px">Développez votre présence sur les réseaux sociaux.</p>
             <div class="notice" style="background:#172c47;color:#cfe5ff;padding:11px;border-radius:8px;font-size:12px;margin-bottom:14px">Connectez-vous ou créez votre compte pour commencer.</div>
-            <div class="form-group" id="signup-name-wrap"><label for="auth-name">Nom complet</label><input type="text" id="auth-name" autocomplete="name" placeholder="Votre nom complet"></div>
+            <div class="form-group hidden" id="signup-name-wrap"><label for="auth-name">Nom complet</label><input type="text" id="auth-name" autocomplete="name" placeholder="Votre nom complet"></div>
             <div class="form-group"><label for="auth-email">Adresse e-mail</label><input type="email" id="auth-email" autocomplete="email" placeholder="nom@exemple.com"></div>
             <div class="form-group"><label for="auth-pass">Mot de passe</label><input type="password" id="auth-pass" autocomplete="current-password" placeholder="Minimum 8 caractères"></div>
             <div class="form-group hidden" id="confirm-wrap"><label for="auth-confirm">Confirmer le mot de passe</label><input type="password" id="auth-confirm" autocomplete="new-password" placeholder="Confirmez votre mot de passe"></div>
@@ -455,4 +454,4 @@
                         <h4>1K Like Pòs Instagram</h4>
                         <div class="service-price">1,500 GDS</div>
                     </div>
-                    <button class="btn btn-primary btn-sm" onclick="openOrderM
+                    <button class="btn btn-primary btn-sm" onclick="openOrderModal('1K Like Pòs Instagram', 1500, 'Lyen Pòs Instagram ou')">Kòmande<
