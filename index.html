@@ -28,27 +28,50 @@ input,select,textarea{width:100%;background:#0c1727;border:1px solid #30435e;bor
 label{font-size:12px;color:#bdcadd;font-weight:600}.row{display:flex;gap:9px}.row>*{flex:1}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:fixed;bottom:0;left:0;right:0;padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));background:#101a2bf5;border-top:1px solid var(--line);z-index:8;backdrop-filter:blur(12px)}
 .tab{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:700;padding:7px 2px;border-radius:9px}.tab.active{background:#203b62;color:white}.tab i{display:block;font-size:17px;font-style:normal;margin-bottom:3px}
 .hidden{display:none!important}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#4b3b19;color:#ffd777;font-weight:700}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-.auth{max-width:440px;margin:25px auto}.notice{padding:11px;border-radius:10px;background:#172c47;color:#cfe5ff;font-size:12px;line-height:1.6;margin:10px 0}
+.auth{max-width:500px;margin:25px auto;background:#fff;color:#171717;border:1px solid #e5e7eb;box-shadow:0 8px 28px #0000000c;padding:22px;border-radius:22px}.auth h1{font-size:27px;text-align:center;color:#171717;margin:2px 0 10px}.auth .auth-subtitle{text-align:center;color:#6b7280;font-size:15px;margin:0 0 22px}.auth-panel{background:#f2f2f2;border-radius:17px;padding:16px}.auth label{display:block;color:#171717;font-size:14px;margin:3px 0 2px}.auth input{background:#fff;color:#171717;border:1px solid #e5e7eb;border-radius:12px;padding:15px;font-size:15px;margin:7px 0 13px}.auth input:focus{border-color:#16834a}.auth .btn{font-size:15px;padding:15px;border-radius:12px}.auth .btn.green{background:#16834a}.auth .btn.ghost{background:#fff;color:#171717;border:1px solid #d8d8d8}.auth-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.auth-social .btn{display:flex;align-items:center;justify-content:center;gap:9px}.auth-social .facebook{background:#1877f2;color:#fff;border:0}.auth-link{border:0;background:transparent;color:#2879b9;font-size:14px;font-weight:600;padding:8px 0;cursor:pointer}.auth-bottom{text-align:center;color:#555;font-size:14px;margin:18px 0 0}.auth-bottom button{color:#171717;font-weight:800;border:0;background:transparent;font-size:14px}.auth .notice{background:#f1f5f9;color:#475569}
 .modal{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modalbox{width:100%;max-width:500px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .close{float:right;background:#26364d;color:white;border:0;border-radius:8px;padding:6px 10px}.toast{position:fixed;top:42px;left:12px;right:12px;z-index:30;background:#176b50;padding:13px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px #0008}.toast.err{background:#9d3945}
 @media(min-width:600px){.modal{align-items:center}.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* Écran d’accueil léger : logo haïtien affiché brièvement, sans image externe */
+#bootSplash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#203d63 0,#101d31 48%,#0b1220 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .28s ease,visibility .28s ease}
+#bootSplash.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot-emblem{width:126px;height:126px;border-radius:30px;background:linear-gradient(180deg,#0755a5 0 50%,#d92735 50% 100%);display:grid;place-items:center;border:4px solid #ffffffd9;box-shadow:0 12px 42px #0008,0 0 0 9px #ffffff12;position:relative;overflow:hidden}
+.boot-emblem:after{content:'✦';position:absolute;color:#fff;font-size:28px;text-shadow:0 1px 5px #0008}
+.boot-flag{font-size:68px;line-height:1;filter:drop-shadow(0 3px 5px #0007);z-index:1}
+.boot-title{font-size:25px;font-weight:900;letter-spacing:1px;color:#fff}.boot-sub{font-size:12px;color:#c7d7eb;letter-spacing:2px}
+.auth{margin-top:24px}.auth .auth-subtitle{font-size:15px}
+@media(prefers-reduced-motion:reduce){.marquee{animation:none}#bootSplash{transition:none}}
 </style>
 </head>
 <body>
+<div id="bootSplash" aria-label="Boost Ayiti" role="status">
+ <div class="boot-emblem"><span class="boot-flag">🇭🇹</span></div>
+ <div class="boot-title">BOOST AYITI</div>
+ <div class="boot-sub">VOTRE VISIBILITÉ, NOTRE PRIORITÉ</div>
+</div>
 <div class="topline"><div class="marquee">🇭🇹 BOOST AYITI • @stephan🍷 &amp; truealpha — best promoteur • BOOST AYITI • @stephan🍷 &amp; truealpha — best promoteur •</div></div>
 <header id="header" class="hidden"><div class="brand"><span class="flag">🇭🇹</span>BOOST <span>AYITI</span></div><button class="balance" onclick="openRecharge()">GDS <span id="balance">0</span>　＋</button></header>
 <main>
 <section id="auth" class="auth card">
- <h1>Bienvenue sur <span style="color:var(--cyan)">Boost Ayiti</span> 🇭🇹</h1><p class="muted">Développez votre présence sur les réseaux sociaux.</p>
- <div class="notice">Connectez-vous ou créez votre compte pour commander un service.</div>
- <label>Nom complet</label><input id="authName" placeholder="Votre nom">
- <label>Adresse e-mail</label><input id="authEmail" type="email" placeholder="nom@exemple.com">
- <label>Mot de passe</label><input id="authPassword" type="password" placeholder="Minimum 6 caractères">
- <button class="btn full" onclick="signUp()">Créer un compte</button>
- <button class="btn ghost full" style="margin-top:8px" onclick="signIn()">Se connecter</button>
- <button class="btn ghost full" style="margin-top:8px" onclick="googleLogin()">Continuer avec Google</button>
- <button class="btn ghost full" style="margin-top:8px" onclick="forgotPassword()">Mot de passe oublié ?</button>
- <p class="muted" style="text-align:center;margin-top:13px">En créant un compte, vous acceptez les conditions d’utilisation.</p>
+ <h1>BOOST AYITI 🇭🇹</h1>
+ <p class="auth-subtitle" id="authHeading">Bienvenue sur Boost Ayiti</p>
+ <div class="auth-panel">
+  <div id="nameField" class="hidden"><label>Nom complet</label><input id="authName" autocomplete="name" placeholder="Entrez votre nom"></div>
+  <label>Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="Entrez votre e-mail">
+  <div id="passwordField"><label>Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Entrez votre mot de passe"></div>
+  <div id="confirmSignupField" class="hidden"><label>Confirmer le mot de passe</label><input id="signupConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirmez votre mot de passe"></div>
+  <div id="forgotLink" style="text-align:right"><button class="auth-link" onclick="setAuthMode('forgot')">Mot de passe oublié ?</button></div>
+  <div id="resetFields" class="hidden"><label>Nouveau mot de passe</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Minimum 6 caractères"><label>Confirmer le mot de passe</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirmez le mot de passe"></div>
+  <button id="authMainButton" class="btn green full" onclick="signIn()">Se connecter</button>
+  <div id="socialArea"><p style="text-align:center;color:#777;font-size:13px;margin:15px 0 8px">Ou continuer avec</p>
+   <div class="auth-social">
+    <button class="btn ghost" onclick="googleLogin()"><span aria-hidden="true">🌐</span> Google</button>
+    <button class="btn facebook" onclick="facebookLogin()"><span aria-hidden="true">f</span> Facebook</button>
+   </div>
+  </div>
+ </div>
+ <p class="auth-bottom" id="authBottom">Vous n'avez pas de compte ? <button onclick="setAuthMode('signup')">S'inscrire</button></p>
 </section>
 <section id="app" class="hidden">
  <div id="home">
@@ -76,7 +99,7 @@ const SUPABASE_URL = "VOTRE_SUPABASE_PROJECT_URL";
 const SUPABASE_KEY = "VOTRE_SUPABASE_ANON_KEY";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("VOTRE_") && !SUPABASE_KEY.includes("VOTRE_");
 const sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
-let currentUser=null, selectedPlatform="WhatsApp", lang="fr";
+let currentUser=null, selectedPlatform="WhatsApp", lang="fr", authMode='signin';
 const catalog=[
  ["WhatsApp","1K Followers Chaîne WhatsApp",1500,"Lien de votre chaîne WhatsApp"],["WhatsApp","10K Followers Chaîne WhatsApp",5000,"Lien de votre chaîne WhatsApp"],["WhatsApp","500 Votes WhatsApp",750,"Lien du post ou sondage WhatsApp"],["WhatsApp","1K Votes WhatsApp",1500,"Lien du post ou sondage WhatsApp"],
  ["TikTok","1K Followers TikTok",1500,"Lien de votre profil TikTok"],["TikTok","10K Followers TikTok",5000,"Lien de votre profil TikTok"],["TikTok","1K Likes TikTok",1500,"Lien de votre vidéo TikTok"],["TikTok","10K Likes TikTok",7500,"Lien de votre vidéo TikTok"],
@@ -84,11 +107,14 @@ const catalog=[
  ["Facebook","1K Followers Facebook",1500,"Lien de votre page ou profil Facebook"],["Facebook","10K Followers Facebook",5000,"Lien de votre page ou profil Facebook"]
 ];
 function toast(msg,err=false){let t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(err?' err':'');setTimeout(()=>t.classList.add('hidden'),3200)}
-function showApp(user){currentUser=user;document.getElementById('auth').classList.add('hidden');['header','app','nav'].forEach(x=>document.getElementById(x).classList.remove('hidden'));document.getElementById('profileEmail').textContent=user.email||'';document.getElementById('profileName').value=user.user_metadata?.full_name||user.user_metadata?.name||'';loadData();renderServices()}
-async function signUp(){if(!sb)return toast('Configurez Supabase avant de créer un compte.',true);let email=val('authEmail'),password=val('authPassword'),name=val('authName');if(!email||password.length<6||!name)return toast('Remplissez les champs. Mot de passe : 6 caractères minimum.',true);let {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)return toast(error.message,true);toast('Inscription envoyée. Vérifiez votre e-mail si nécessaire.');if(data.session)showApp(data.user)}
+function showApp(user){document.getElementById('bootSplash').classList.add('done');currentUser=user;document.getElementById('auth').classList.add('hidden');['header','app','nav'].forEach(x=>document.getElementById(x).classList.remove('hidden'));document.getElementById('profileEmail').textContent=user.email||'';document.getElementById('profileName').value=user.user_metadata?.full_name||user.user_metadata?.name||'';loadData();renderServices()}
+function setAuthMode(mode){authMode=mode;const name=document.getElementById('nameField'),pass=document.getElementById('passwordField'),confirmSignup=document.getElementById('confirmSignupField'),forgot=document.getElementById('forgotLink'),reset=document.getElementById('resetFields'),social=document.getElementById('socialArea'),btn=document.getElementById('authMainButton'),bottom=document.getElementById('authBottom'),heading=document.getElementById('authHeading');name.classList.toggle('hidden',mode!=='signup');confirmSignup.classList.toggle('hidden',mode!=='signup');pass.classList.toggle('hidden',mode==='forgot'||mode==='recovery');forgot.classList.toggle('hidden',mode!=='signin');reset.classList.toggle('hidden',mode!=='recovery');social.classList.toggle('hidden',mode==='forgot'||mode==='recovery');if(mode==='signup'){heading.textContent='Créez votre compte';btn.textContent='Créer un compte';btn.onclick=signUp;bottom.innerHTML='Vous avez déjà un compte ? <button onclick="setAuthMode(\'signin\')">Se connecter</button>'}else if(mode==='forgot'){heading.textContent='Réinitialiser le mot de passe';btn.textContent='Envoyer le lien';btn.onclick=forgotPassword;bottom.innerHTML='<button onclick="setAuthMode(\'signin\')">Retour à la connexion</button>'}else if(mode==='recovery'){heading.textContent='Nouveau mot de passe';btn.textContent='Enregistrer le nouveau mot de passe';btn.onclick=saveNewPassword;bottom.innerHTML=''}else{heading.textContent='Bienvenue sur Boost Ayiti';btn.textContent='Se connecter';btn.onclick=signIn;bottom.innerHTML=`Vous n'avez pas de compte ? <button onclick="setAuthMode('signup')">S'inscrire</button>`}}
+async function signUp(){if(!sb)return toast('Configurez Supabase avant de créer un compte.',true);let email=val('authEmail'),password=val('authPassword'),confirm=val('signupConfirmPassword'),name=val('authName');if(!email||!password||!name)return toast('Remplissez tous les champs.',true);if(password.length<8)return toast('Le mot de passe doit contenir au moins 8 caractères.',true);if(password!==confirm)return toast('Les mots de passe ne correspondent pas.',true);let {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)return toast(error.message,true);toast('Inscription envoyée. Vérifiez votre e-mail pour confirmer votre compte.');if(data.session)showApp(data.user)}
 async function signIn(){if(!sb)return toast('Configurez Supabase avant de vous connecter.',true);let {data,error}=await sb.auth.signInWithPassword({email:val('authEmail'),password:val('authPassword')});if(error)return toast(error.message,true);showApp(data.user)}
 async function googleLogin(){if(!sb)return toast('Configurez Supabase avant Google OAuth.',true);let {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)toast(error.message,true)}
-async function forgotPassword(){if(!sb)return toast('Configurez Supabase avant cette fonction.',true);let email=val('authEmail');if(!email)return toast('Entrez votre e-mail.',true);let {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});toast(error?error.message:'Si le compte existe, un e-mail de réinitialisation sera envoyé.',!!error)}
+async function facebookLogin(){if(!sb)return toast('Configurez Supabase avant Facebook OAuth.',true);let {error}=await sb.auth.signInWithOAuth({provider:'facebook',options:{redirectTo:location.origin}});if(error)toast(error.message,true)}
+async function forgotPassword(){if(!sb)return toast('Configurez Supabase avant cette fonction.',true);let email=val('authEmail');if(!email)return toast('Entrez votre adresse e-mail.',true);let {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});toast(error?error.message:'Si le compte existe, un e-mail de réinitialisation sera envoyé.',!!error)}
+async function saveNewPassword(){if(!sb)return toast('Supabase n’est pas configuré.',true);let a=val('newPassword'),b=val('confirmPassword');if(a.length<6)return toast('Le mot de passe doit contenir au moins 6 caractères.',true);if(a!==b)return toast('Les mots de passe ne correspondent pas.',true);let {error}=await sb.auth.updateUser({password:a});if(error)return toast(error.message,true);toast('Votre mot de passe a été modifié.');setAuthMode('signin')}
 async function logout(){if(sb)await sb.auth.signOut();currentUser=null;location.reload()}
 function val(id){return document.getElementById(id).value.trim()}
 function tab(id,el){['home','orders','wallet','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='orders')loadOrders();if(id==='wallet')loadWallet()}
@@ -96,17 +122,4 @@ function showPlatform(p){selectedPlatform=p;renderServices();document.getElement
 function renderServices(){let list=catalog.filter(x=>x[0]===selectedPlatform);document.getElementById('services').innerHTML='<div class="row" style="flex-wrap:wrap;margin-bottom:10px">'+['WhatsApp','TikTok','Instagram','Facebook'].map(p=>`<button class="btn ${p===selectedPlatform?'':'ghost'}" style="flex:1;padding:8px" onclick="selectedPlatform='${p}';renderServices()">${p}</button>`).join('')+'</div>'+list.map((x,i)=>`<div class="service"><div><h3>${x[1]}</h3><div class="price">${x[2].toLocaleString('fr-FR')} GDS</div></div><button class="btn" onclick="order(${catalog.indexOf(x)})">Commander</button></div>`).join('')}
 function openModal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modal').classList.remove('hidden')}
 function closeModal(){document.getElementById('modal').classList.add('hidden')}
-function order(i){let x=catalog[i];openModal(`<h2>Nouvelle commande</h2><p class="muted">${x[1]} — ${x[2].toLocaleString('fr-FR')} GDS</p><label>${x[3]}</label><input id="orderLink" placeholder="https://..." type="url"><button class="btn full" onclick="submitOrder(${i})">Confirmer la commande</button>`)}
-async function submitOrder(i){if(!sb)return toast('Supabase n’est pas configuré.',true);let x=catalog[i],link=val('orderLink');if(!link.startsWith('http'))return toast('Entrez un lien valide.',true);let {error}=await sb.from('orders').insert({user_id:currentUser.id,plateforme:x[0],service:x[1],lien:link,quantite:parseInt(x[1]),prix:x[2],statut:'attente'});if(error)return toast(error.message,true);closeModal();toast('Commande envoyée. Statut : En attente.');loadOrders()}
-function openRecharge(){openModal(`<h2>Recharger mon wallet</h2><p class="muted">Effectuez le paiement manuellement via MonCash ou NatCash. Envoyez ensuite votre demande avec la référence du paiement. Le solde sera crédité après vérification par l’administration.</p><label>Méthode</label><select id="payMethod"><option>MonCash</option><option>NatCash</option></select><label>Montant (GDS)</label><input id="payAmount" type="number" min="1" placeholder="Ex. 500"><label>Numéro utilisé pour le paiement</label><input id="payNumber" placeholder="3xxx-xxxx"><label>Référence / preuve du paiement</label><input id="payReference" placeholder="Référence de transaction ou lien de preuve"><button class="btn green full" onclick="submitRecharge()">Envoyer ma demande</button>`)}
-async function submitRecharge(){if(!sb)return toast('Supabase n’est pas configuré.',true);let amount=Number(val('payAmount'));if(!Number.isFinite(amount)||amount<=0||!val('payNumber'))return toast('Vérifiez le montant et le numéro.',true);let {error}=await sb.from('recharges').insert({user_id:currentUser.id,montant:amount,methode:val('payMethod'),numero:val('payNumber'),reference:val('payReference'),statut:'attente'});if(error)return toast(error.message,true);closeModal();toast('Demande envoyée. Votre wallet sera crédité après validation.');loadWallet()}
-function openWithdraw(){openModal(`<h2>Demander un retrait</h2><p class="muted">Le retrait sera traité manuellement par l’administration après vérification.</p><label>Montant (GDS)</label><input id="withdrawAmount" type="number" min="1"><label>Méthode</label><select id="withdrawMethod"><option>MonCash</option><option>NatCash</option></select><label>Numéro de réception</label><input id="withdrawNumber" placeholder="3xxx-xxxx"><button class="btn full" onclick="toast('Le retrait sécurisé doit être activé par la fonction serveur/RPC.',true)">Envoyer la demande</button>`)}
-async function loadData(){if(!sb)return;let {data,error}=await sb.from('profiles').select('balance,full_name').eq('id',currentUser.id).maybeSingle();if(!error&&data){document.getElementById('balance').textContent=Number(data.balance||0).toLocaleString('fr-FR');document.getElementById('walletBalance').textContent=Number(data.balance||0).toLocaleString('fr-FR');if(data.full_name)document.getElementById('profileName').value=data.full_name}}
-async function loadWallet(){await loadData();if(!sb)return;let {data,error}=await sb.from('transactions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30);document.getElementById('txList').innerHTML=error?'Impossible de charger l’historique.':(data?.length?data.map(t=>`<div class="item">${t.type||'Transaction'} <span class="pill">${t.statut||''}</span><br><b>${t.montant||0} GDS</b></div>`).join(''):'Aucune transaction.')}
-async function loadOrders(){if(!sb)return;let {data,error}=await sb.from('orders').select('id,service,prix,statut,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);document.getElementById('orderList').innerHTML=error?'Impossible de charger les commandes.':(data?.length?data.map(o=>`<div class="item"><b>${o.service}</b><br><span class="muted">${o.prix} GDS</span>　<span class="pill">${o.statut}</span></div>`).join(''):'Aucune commande pour le moment.')}
-async function saveProfile(){if(!sb)return toast('Supabase n’est pas configuré.',true);let {error}=await sb.from('profiles').upsert({id:currentUser.id,full_name:val('profileName')});toast(error?error.message:'Profil mis à jour.',!!error)}
-function setLanguage(v){lang=v;toast(v==='ht'?'Lang Kreyòl chwazi. Tradiksyon konplè ap vini.':'Langue française sélectionnée.')}
-if(sb){sb.auth.getSession().then(({data})=>{if(data.session)showApp(data.session.user)});sb.auth.onAuthStateChange((event,session)=>{if(session&&!currentUser)showApp(session.user)})}
-</script>
-</body></html>
-  
+function order(i){let x=catalog[i];openModal(`<h2>Nouvelle commande</h2><p class="mu
