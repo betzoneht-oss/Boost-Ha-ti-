@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boost Ayiti</title>
+<style>
+:root[data-theme="light"]{--bg:#f3f6fb;--card:#ffffff;--card2:#eaeff9;--ink:#0d1b3d;--mut:#5b6784;--line:#d5ddee;--bar:rgba(255,255,255,.92);--nav:rgba(255,255,255,.97)}
+:root{--bar:rgba(7,11,22,.92);--nav:rgba(16,26,48,.96);--bg:#070b16;--card:#101a30;--card2:#16223f;--ink:#f3f6ff;--mut:#8f9cbd;--line:#223054;--blue:#2f6bff;--red:#ff4766;--ok:#27c281;--warn:#f5a524;--grad:linear-gradient(135deg,#2f6bff,#8a4dff 55%,#ff4766)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;padding-bottom:84px}
+.hide{display:none!important}.btn.ld{color:transparent!important;pointer-events:none}.btn.ld::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid rgba(255,255,255,.95);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}.btn.alt.ld::after,.gbtn.ld::after{border-color:#8f9cbd;border-top-color:transparent}@keyframes sp{to{transform:rotate(360deg)}}.mnt{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center}.btn:disabled{opacity:.5;cursor:not-allowed}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+.flag{display:inline-block;width:26px;height:17px;border-radius:3px;background:linear-gradient(#00209f 50%,#d21034 50%);vertical-align:-2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.brand{font-weight:800;font-size:1.25rem}.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mq{background:linear-gradient(90deg,#00209f,#8a4dff,#d21034);color:#fff;font-size:.78rem;font-weight:700;overflow:hidden;white-space:nowrap;padding:calc(5px + env(safe-area-inset-top,0px)) 0 5px}
+.mq span{display:inline-block;padding-left:100%;animation:mq 16s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.mq span{animation:none;padding-left:12px}}
+h2{font-size:1.15rem;margin:20px 0 10px}
+.mut{color:var(--mut);font-size:.9rem;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 5px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit}
+.btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;display:flex;gap:8px;justify-content:center;align-items:center}
+.btn.alt{background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+.btn.sm{width:auto;margin:0;padding:9px 14px;font-size:.85rem}
+.link{background:none;border:0;color:#7da2ff;font-size:.9rem;margin-top:12px}
+.msg{margin-top:12px;font-size:.9rem;min-height:1.2em}.msg.err{color:#ff7b8f}.msg.ok{color:var(--ok)}
+.bar{position:sticky;top:0;z-index:20;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:520px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.right{display:flex;align-items:center;gap:10px}
+.pill{background:rgba(39,194,129,.14);border:1px solid var(--ok);color:var(--ok);padding:6px 11px;border-radius:99px;font-weight:700;font-size:.85rem}
+.bell{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:1.1rem;color:var(--ink)}
+.bell i{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-style:normal;font-size:.68rem;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.hero{background:var(--grad);border-radius:20px;padding:22px;color:#fff}
+.hero h1{font-size:1.5rem;margin-bottom:8px}.hero p{line-height:1.5;opacity:.95}
+.hero .btn{background:#fff;color:#1a2a66;width:auto;padding:12px 20px;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;font-size:.78rem}
+.step i{display:block;font-style:normal;font-size:1.4rem;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;color:var(--ink)}
+.pc:active{transform:scale(.97)}
+.pc b{display:block;margin:10px 0 3px;font-size:.95rem}.pc span{color:var(--ok);font-size:.8rem;font-weight:700}
+.lg{width:56px;height:56px;border-radius:14px;object-fit:cover;display:inline-block}
+.lg.em{font-size:2.2rem;line-height:56px;background:var(--card2)}
+.pack{display:flex;justify-content:space-between;align-items:center;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card2);margin-bottom:8px;width:100%;color:var(--ink);text-align:left}
+.pack.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.pack span{color:var(--ok);font-weight:800}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:8px}
+.ord .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.95rem}
+.ord .l{color:var(--mut);font-size:.8rem;word-break:break-all;margin-top:4px}
+.st{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;height:fit-content}
+.st.attente{background:rgba(245,165,36,.18);color:var(--warn)}.st.en_cours{background:rgba(47,107,255,.2);color:#7da2ff}.st.valide{background:rgba(39,194,129,.18);color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.bal{background:var(--grad);border-radius:20px;padding:20px;color:#fff}.bal b{font-size:2rem;display:block;margin:4px 0 12px}
+.bal .btn{background:rgba(255,255,255,.2);margin:0;width:auto;padding:10px 16px}
+.av{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:2.6rem;margin:0 auto 10px;border:2px solid var(--blue)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nav);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{background:none;border:0;color:var(--mut);padding:7px 2px;font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button i{font-style:normal;font-size:1.3rem}nav button.on{color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card2);padding:4px;border-radius:12px;margin-bottom:14px}
+.tabs button{border:0;background:none;color:var(--mut);padding:10px;border-radius:9px;font-weight:600}.tabs button.on{background:var(--card2);color:var(--ink)}
+.gbtn{background:#fff;color:#1f2937;margin-top:0}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:.8rem;margin:16px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+#toast{position:fixed;left:14px;right:14px;top:calc(40px + env(safe-area-inset-top,0px));z-index:99;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--ok);color:#06251a;font-weight:700;padding:13px 15px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5)}.toast.err{background:var(--red);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg button{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:600}.seg button.on{border-color:var(--blue)}
+.three{display:flex;gap:8px}.three .btn{flex:1;padding:10px 6px;font-size:.85rem}.pw{position:relative}.pw input{padding-right:84px}.pw button{position:absolute;right:4px;top:4px;background:none;border:0;color:var(--mut);padding:9px;font-size:.8rem}
+.numrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1.15rem;letter-spacing:.05em}
+.st.echec,.st.refuse{background:rgba(255,71,102,.18);color:var(--red)}.st.en_cours{animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
+</style>
+</head>
+<body>
+<div class="mq"><span>@stephan🍷 &amp; truealpha — best promoteur &nbsp;•&nbsp; @stephan🍷 &amp; truealpha — best promoteur &nbsp;•&nbsp; @stephan🍷 &amp; truealpha — best promoteur</span></div>
+<div id="toast"></div>
+<div class="bar"><div class="in"><div class="right"><div class="brand"><b>Boost Ayiti</b></div><span id="pillw"></span></div><div class="right" id="right"></div></div></div>
+<main class="wrap" id="view"></main>
+<nav><div class="in" id="nav"></div></nav>
+<div id="mt" class="mnt hide"></div>
+<div id="modal" class="modal hide"><div class="sheet" id="sheet"></div></div>
+<input type="file" id="file" accept="image/*" class="hide">
+
+<script>
+/* Clés Supabase (Settings → API). La clé anon est publique. */
+const SUPABASE_URL="https://mnxiuwwlbomslhrgztcz.supabase.co", SUPABASE_KEY="sb_publishable_H9BZAFoqXdqq9TcojqlOSA_38uddJov";
+let sb=null;
+function initSb(){
+  if(sb)return sb;
+  if(!window.supabase||SUPABASE_URL.startsWith("COLLEZ")){toast(t("noCfg"),1);return null}
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return sb;
+}
+/* Chargement : le bouton cliqué affiche un rond qui tourne tant que le serveur n'a pas répondu */
+let lastBtn=null,clickAt=0;
+document.addEventListener("click",e=>{lastBtn=e.target.closest("button.btn");clickAt=Date.now()},true);
+const _fetch=window.fetch;
+window.fetch=function(){
+  const b=lastBtn&&Date.now()-clickAt<500?lastBtn:null;
+  if(b)b.classList.add("ld");
+  return _fetch.apply(this,arguments).finally(()=>{if(b)b.classList.remove("ld")});
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const L={
+fr:{home:"Accueil",orders:"Commande",wallet:"Wallet",profile:"Profil",connect:"Se connecter",
+welcome:"Bienvenue sur Boost Ayiti",about:"Boost Ayiti vous aide à faire grandir votre présence en ligne : plus d'abonnés, de likes et de votes sur vos chaînes WhatsApp, TikTok, Instagram et Facebook. Simple, rapide et à petit prix.",
+seeSvc:"Voir les services",how:"Comment ça marche ?",s1:"Créez votre compte",s2:"Rechargez votre wallet",s3:"Choisissez un pack et commandez",
+services:"Nos services",from:"À partir de",choose:"Choisissez un pack",yourLink:"Votre lien",order:"Commander",close:"Fermer",
+dWa:"Boostez votre chaîne WhatsApp : plus d'abonnés et de votes.",dTt:"Boostez votre compte TikTok : plus d'abonnés et de likes.",dIg:"Boostez votre compte Instagram : plus d'abonnés et de likes.",dFb:"Boostez votre page Facebook : plus d'abonnés.",
+cWa:"Chaîne WhatsApp",cTt:"TikTok",cIg:"Instagram",cFb:"Facebook",fol:"abonnés",lik:"likes",vot:"votes",
+balance:"Solde",recharge:"Recharger",withdraw:"Retirer",hist:"Historique",noOrd:"Rien pour le moment.",
+st_attente:"En attente",st_en_cours:"En cours",st_valide:"Validé",amount:"Montant (GDS)",method:"Méthode",number:"Numéro",send:"Envoyer la demande",
+login:"Connexion",signup:"Inscription",google:"Continuer avec Google",orMail:"ou avec votre e-mail",name:"Nom complet",email:"Adresse e-mail",pass:"Mot de passe",forgot:"Mot de passe oublié ?",back:"Retour à la connexion",newPass:"Nouveau mot de passe",
+go:"Se connecter",mk:"Créer mon compte",snd:"Envoyer le lien",sent:"Lien envoyé. Vérifiez votre e-mail.",created:"Compte créé ! Vérifiez votre e-mail pour confirmer.",changed:"Mot de passe changé ✅",
+pName:"Ex : Jean Baptiste",pEmail:"Ex : jean@gmail.com",pPass:"Au moins 6 caractères",pAmt:"Ex : 1000",pNum:"Ex : 509 37 12 34 56",
+lang:"Langue",logout:"Déconnexion",photo:"Changer la photo",notifs:"Notifications",noNotif:"Aucune notification.",
+ordOk:"Commande envoyée ! Elle est en attente.",noFunds:"Solde insuffisant. Rechargez votre wallet.",badLink:"Entrez un lien valide.",recOk:"Demande de recharge envoyée.",wdOk:"Demande de retrait envoyée.",badAmt:"Montant ou numéro invalide.",
+noCfg:"Service non configuré : ajoutez les clés Supabase.",eBad:"E-mail ou mot de passe incorrect.",eDup:"Cet e-mail a déjà un compte.",eConf:"Confirmez votre e-mail d'abord.",eGen:"Une erreur est survenue. Réessayez.",welcomeN:"Bienvenue sur Boost Ayiti !",otherLang:"Ekri an Kreyòl"},
+ht:{home:"Akèy",orders:"Kòmand",wallet:"Wallet",profile:"Pwofil",connect:"Konekte",
+welcome:"Byenveni sou Boost Ayiti",about:"Boost Ayiti ede w grandi prezans ou sou entènèt : plis abonnen, like ak vòt sou chèn WhatsApp, TikTok, Instagram ak Facebook ou. Senp, rapid epi a ti pri.",
+seeSvc:"Wè sèvis yo",how:"Kijan sa mache ?",s1:"Kreye kont ou",s2:"Rechaje wallet ou",s3:"Chwazi yon pake epi kòmande",
+services:"Sèvis nou yo",from:"Apati de",choose:"Chwazi yon pake",yourLink:"Lyen ou",order:"Kòmande",close:"Fèmen",
+dWa:"Boote chèn WhatsApp ou : plis abonnen ak vòt.",dTt:"Boote kont TikTok ou : plis abonnen ak like.",dIg:"Boote kont Instagram ou : plis abonnen ak like.",dFb:"Boote paj Facebook ou : plis abonnen.",
+cWa:"Chèn WhatsApp",cTt:"TikTok",cIg:"Instagram",cFb:"Facebook",fol:"abonnen",lik:"like",vot:"vòt",
+balance:"Balans",recharge:"Rechaje",withdraw:"Retire",hist:"Istorik",noOrd:"Poko gen anyen.",
+st_attente:"Ap tann",st_en_cours:"An kou",st_valide:"Valide",amount:"Montan (GDS)",method:"Metòd",number:"Nimewo",send:"Voye demann lan",
+login:"Konekte",signup:"Enskri",google:"Kontinye ak Google",orMail:"oswa ak imèl ou",name:"Non konplè",email:"Adrès imèl",pass:"Modpas",forgot:"Ou bliye modpas ou ?",back:"Retounen nan koneksyon",newPass:"Nouvo modpas",
+go:"Konekte",mk:"Kreye kont mwen",snd:"Voye lyen an",sent:"Lyen an voye. Gade imèl ou.",created:"Kont kreye ! Gade imèl ou pou konfime.",changed:"Modpas chanje ✅",
+pName:"Egz : Jean Baptiste",pEmail:"Egz : jean@gmail.com",pPass:"Omwen 6 karaktè",pAmt:"Egz : 1000",pNum:"Egz : 509 37 12 34 56",
+lang:"Lang",logout:"Dekonekte",photo:"Chanje foto a",notifs:"Notifikasyon",noNotif:"Pa gen notifikasyon.",
+ordOk:"Kòmand voye ! Li ap tann.",noFunds:"Balans pa sifi. Rechaje wallet ou.",badLink:"Mete yon bon lyen.",recOk:"Demann rechaj voye.",wdOk:"Demann retrè voye.",badAmt:"Montan oswa nimewo pa bon.",
+noCfg:"Sèvis pa konfigire : ajoute kle Supabase yo.",eBad:"Imèl oswa modpas pa bon.",eDup:"Imèl sa a gen yon kont deja.",eConf:"Konfime imèl ou anvan.",eGen:"Gen yon erè. Eseye ankò.",welcomeN:"Byenveni sou Boost Ayiti !",otherLang:"Écrire en français"}};
+Object.assign(L.fr,{noUser:"Aucun compte avec cet e-mail.",trfTo:"Envoyer à",soldErr:"Cette chaîne est déjà vendue.",mtTitle:"Site en maintenance",mtText:"Nous apportons quelques améliorations à Boost Ayiti. Le site sera de nouveau disponible très bientôt. Merci de votre patience.",joinCh:"Rejoindre notre chaîne WhatsApp",eForgot:"Impossible de réinitialiser le mot de passe pour le moment. Si vous avez créé votre compte avec Google, continuez avec Google :",eRate:"Trop de demandes. Réessayez dans une heure.",terms:"Conditions d'utilisation",priv:"Politique de confidentialité",noCh:"Pas de chaîne WhatsApp à vendre pour le moment.",chTitle:"Chaînes WhatsApp à vendre",open:"Ouvrir la chaîne",sale:"À vendre",sold:"Vendu",noSvc:"Service indisponible. Réessayez.",contact:"Nous contacter",ctPick:"Choisissez la personne à contacter sur WhatsApp.",ctMsg:"Bonjour, je viens du site Boost Ayiti. Mon e-mail :",cBn:"Formation Vidéo Bananito",cCd:"Formation Cartes (Visa, Meru, Wise)",dBn:"Apprenez à créer des vidéos Bananito. Notre équipe vous contacte sur WhatsApp après l'achat.",dCd:"Formation sur les cartes : carte de crédit, Visa, Meru ou Wise. Choisissez celle qui vous intéresse (1 000 GDS par formation).",vue:"vues",opt:"Choisissez votre formation",buy:"Acheter",waNum:"Votre numéro WhatsApp",envoyer:"Envoyer",linkAcc:"Lien de la chaîne ou du compte",linkVid:"Lien de la vidéo",linkCh:"Lien de votre chaîne WhatsApp",voteOpt:"Nom ou option à voter",deliv:"Livraison sous 1, 2 ou 3 jours maximum après validation.",f30:"Nous vous écrirons dans environ 30 minutes à 1 heure.",buyOk1:"Achat réussi ! Nous vous écrirons sur WhatsApp dans environ 30 minutes à 1 heure.",buyOk2:"Achat réussi ! Nous vous écrirons dans environ 30 minutes à 1 heure.",badWa:"Entrez un numéro WhatsApp valide.",
+st_echec:"Échec",st_refuse:"Refusé",dep:"Dépôt",ret:"Retrait",trf:"Transfert",copy:"Copier",copied:"Copié ✅",sender:"Numéro qui a envoyé l'argent",tid:"ID de transaction (copié depuis votre SMS)",sendTo:"Envoyez l'argent à ce numéro",minDep:"Dépôt minimum : 50 GDS.",eMin:"Dépôt minimum : 50 GDS.",retRule:"Minimum 500 GDS, maximum 5 000 GDS.",eRet:"Retrait : entre 500 et 5 000 GDS.",fee20:"Nous prélevons 20 % de frais sur chaque retrait.",fee:"Frais",recv:"Vous recevrez",accept:"J'accepte",rcvNum:"Votre numéro de réception",toEmail:"E-mail du destinataire",self:"Vous ne pouvez pas vous envoyer de l'argent.",trfOk:"Transfert effectué.",tOut:"Transfert envoyé",tIn:"Transfert reçu",tBon:"Bonus parrainage",
+readAll:"Tout lire",delAll:"Tout effacer",invite:"Inviter des amis",refTxt:"Rejoignez Boost Ayiti ! Votre ami gagne 15 % sur votre premier achat.",refLink:"Votre lien de parrainage",share:"Partager",inv1:"Amis inscrits",inv2:"Premiers achats",inv3:"Gains (GDS)",show:"Voir",hide:"Cacher"});
+Object.assign(L.ht,{noUser:"Pa gen kont ak imèl sa a.",trfTo:"Voye bay",soldErr:"Chèn sa a deja vann.",mtTitle:"Sit la ap ranje",mtText:"Nou ap fè kèk amelyorasyon sou Boost Ayiti. Sit la ap disponib talè. Mèsi pou pasyans ou.",joinCh:"Rejwenn chèn WhatsApp nou an",eForgot:"Nou pa ka reyinisyalize modpas la kounye a. Si w te kreye kont ou ak Google, kontinye ak Google :",eRate:"Twòp demann. Eseye ankò nan inèdtan.",terms:"Kondisyon itilizasyon",priv:"Politik konfidansyalite",noCh:"Poko gen chèn WhatsApp pou vann kounye a.",chTitle:"Chèn WhatsApp ap vann",open:"Louvri chèn nan",sale:"Pou vann",sold:"Vann",contact:"Kontakte nou",ctPick:"Chwazi moun ou vle kontakte sou WhatsApp.",cBn:"Fòmasyon Videyo Bananito",cCd:"Fòmasyon Kat (Visa, Meru, Wise)",vue:"views",buy:"Achte",envoyer:"Voye",copy:"Kopye",copied:"Kopye ✅",st_echec:"Echèk",st_refuse:"Refize",dep:"Depo",ret:"Retrè",trf:"Transfè",readAll:"Li tout",delAll:"Efase tout",invite:"Envite zanmi",share:"Pataje",show:"Wè",hide:"Kache"});
+document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark";
+let lang=localStorage.getItem("lang")||"fr",user=null,tab="home",mode="login";
+const t=k=>L[lang][k]||L.fr[k]||k;
+
+/* Services : logos à la racine, à côté de index.html */
+const IMG={wa:"1796487384916",tt:"1796487377885",ig:"1796487451317",fb:"1796487490028",bn:"lv_0_20261031150535",cd:"1796487529461"};
+const FO=[["fol",1000,1500],["fol",10000,5000]],LV=[["lik",1000,1000],["vue",1000,1000],["lik",10000,7500],["vue",10000,7500]];
+const PL=[
+{id:"wa",ic:"💬",n:"cWa",d:"dWa",packs:[...FO,["vot",500,750],["vot",1000,1500]],ph:"https://whatsapp.com/channel/XXXXXXXX"},
+{id:"tt",ic:"🎵",n:"cTt",d:"dTt",packs:[...FO,...LV],ph:"https://www.tiktok.com/@votrenom"},
+{id:"ig",ic:"📸",n:"cIg",d:"dIg",packs:[...FO,...LV],ph:"https://www.instagram.com/votrenom"},
+{id:"fb",ic:"👍",n:"cFb",d:"dFb",packs:[...FO,...LV],ph:"https://www.facebook.com/votrepage"},
+{id:"bn",ic:"🍌",n:"cBn",d:"dBn",form:1,packs:[["frm",1,1500]]},
+{id:"cd",ic:"💳",n:"cCd",d:"dCd",form:1,opts:["Carte de crédit","Carte Visa","Meru","Wise"],packs:[["frm",1,1000]]}];
+let CH=[];
+/* Aperçu : ouvrez index.html#apercu pour voir la section avec des chaînes d'exemple */
+if(location.hash==="#apercu")CH=[{id:1,link:"https://whatsapp.com/channel/EXEMPLE",description:"Chaîne foot, 12K abonnés (exemple)",prix:5000,sold:false},{id:2,link:"https://whatsapp.com/channel/EXEMPLE2",description:"Chaîne musique, 3K abonnés (exemple)",prix:1000,sold:true}];
+async function loadCh(){
+  if(location.hash==="#apercu")return;
+  if(!window.supabase||SUPABASE_URL.startsWith("COLLEZ"))return;
+  try{const{data,error}=await initSb().from("channels").select("id,link,description,prix,sold").order("created_at",{ascending:false});if(!error&&data){CH=data;if(tab==="home")render()}}catch(e){}
+}
+const safeUrl=u=>/^https?:\/\//i.test(u)?esc(u):"#";
+const chHtml=()=>`<h2>${t("chTitle")}</h2>`+(!CH.length?`<div class="card empty">📢<br>${t("noCh")}</div>`:CH.map(c=>`<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:600"><span>${esc(c.description)}</span><span class="st ${c.sold?"echec":"valide"}">${t(c.sold?"sold":"sale")}</span></div>
+  <a class="btn alt" style="text-decoration:none" href="${safeUrl(c.link)}" target="_blank" rel="noopener">🔗 ${t("open")}</a>
+  ${c.sold?"":`<label>${t("waNum")}</label><input id="cw${c.id}" inputmode="tel" placeholder="${t("pNum")}"><button class="btn" data-cb="${c.id}" disabled>${t("buy")} · ${gds(c.prix)}</button>`}</div>`).join(""));
+const legal=()=>`<p class="mut" style="text-align:center;margin:22px 0 8px;font-size:.8rem"><a href="conditions.html" target="_blank" rel="noopener" style="color:#7da2ff">${t("terms")}</a> · <a href="confidentialite.html" target="_blank" rel="noopener" style="color:#7da2ff">${t("priv")}</a></p>`;
+const NUM={NatCash:"43719563",MonCash:"37082517"};
+const qf=q=>q>=1000?q/1000+"K":q, gds=n=>n.toLocaleString("fr-FR")+" GDS";
+const pk=k=>k[0]==="frm"?"":`${qf(k[1])} ${t(k[0])}`;
+function logoErr(img){
+  const X=["jpeg","png","webp","JPG","PNG","JPEG"],n=+img.dataset.n;
+  if(n<X.length){img.dataset.n=n+1;img.src=img.src.replace(/\.[^./]+$/,"."+X[n])}
+  else{const s=document.createElement("span");s.className="lg em";s.textContent=img.dataset.e;img.replaceWith(s)}}
+const logo=p=>p.id==="bn"?`<span class="lg em">${p.ic}</span>`:`<img class="lg" src="${IMG[p.id]}.jpg" data-n="0" data-e="${p.ic}" alt="" onerror="logoErr(this)">`;
+const copy=(txt)=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const i=document.createElement("input");i.value=txt;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove()});toast(t("copied"))};
+
+/* Données : DÉMO locale (remplacée par Supabase par le développeur) */
+const EMPTY=()=>({bal:0,orders:[],tx:[],notifs:[],av:"",ref:{inv:0,buy:0,gain:0}});
+let CACHE=EMPTY(),rt=null;
+const DB=()=>user?CACHE:EMPTY();
+const rpcErr=e=>{const m=String(e&&e.message||"").toLowerCase();
+  return m.includes("insufficient")?t("noFunds"):m.includes("link")?t("badLink"):m.includes("whatsapp")?t("badWa"):m.includes("range")?t("eRet"):m.includes("min")?t("eMin"):m.includes("self")?t("self"):m.includes("notfound")?t("noUser"):m.includes("sold")?t("soldErr"):t("noSvc")};
+/* Lit tout dans Supabase : solde, commandes, historique du wallet, notifications */
+async function refresh(){
+  if(!user||!window.supabase||SUPABASE_URL.startsWith("COLLEZ"))return;
+  try{const c=initSb();
+    const[p,o,dp,wd,tx,nt]=await Promise.all([
+      c.from("profiles").select("balance").eq("id",user.id).maybeSingle(),
+      c.from("orders").select("name,link,prix,statut,created_at").order("id",{ascending:false}),
+      c.from("deposits").select("montant,methode,numero,statut,created_at").order("id",{ascending:false}),
+      c.from("withdrawals").select("montant,frais,net,methode,numero,statut,created_at").order("id",{ascending:false}),
+      c.from("transactions").select("type,montant,note,created_at").in("type",["bonus","transfert_envoye","transfert_recu"]).order("id",{ascending:false}),
+      c.from("notifications").select("id,message,lu,created_at").order("id",{ascending:false})]);
+    const bad=[p,o,dp,wd,tx,nt].find(x=>x.error);if(bad)toast("Chargement : "+bad.error.message,1);
+    const h=[];
+    (dp.data||[]).forEach(x=>h.push({k:"dep",amt:+x.montant,m:x.methode,num:x.numero,st:x.statut,at:x.created_at}));
+    (wd.data||[]).forEach(x=>h.push({k:"ret",amt:+x.montant,fee:+x.frais,net:+x.net,m:x.methode,num:x.numero,st:x.statut,at:x.created_at}));
+    (tx.data||[]).forEach(x=>h.push({k:x.type==="bonus"?"bon":x.type==="transfert_envoye"?"out":"in",amt:Math.abs(+x.montant),m:x.type==="transfert_envoye"?"→":"",num:x.note||"",st:"valide",at:x.created_at}));
+    h.sort((a,b)=>new Date(b.at)-new Date(a.at));
+    CACHE={bal:p.data?+p.data.balance:0,orders:(o.data||[]).map(x=>({name:x.name,link:x.link,pr:+x.prix,st:x.statut})),tx:h,
+      notifs:(nt.data||[]).map(x=>({id:x.id,m:x.message,at:x.created_at,r:x.lu?1:0})),av:localStorage.getItem("av_"+user.id)||"",ref:CACHE.ref};
+    render();loadRef();
+  }catch(e){toast("Chargement : "+(e.message||e),1)}
+}
+/* Temps réel : nouvelle notification ou changement d'une commande */
+function subscribeRT(){
+  if(rt||!user)return;
+  try{rt=initSb().channel("mine-"+user.id)
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications"},p=>{if(p.new&&p.new.user_id===user.id){toast("🔔 "+p.new.message);refresh()}})
+    .on("postgres_changes",{event:"*",schema:"public",table:"orders"},()=>refresh()).subscribe()}catch(e){}
+}
+function stopRT(){if(rt){try{sb.removeChannel(rt)}catch(e){}rt=null}}
+function toast(m,bad){const d=document.createElement("div");d.className="toast"+(bad?" err":"");d.textContent=m;$("toast").appendChild(d);setTimeout(()=>d.remove(),3500)}
+let REF=null,pch=null;
+/* Maintenance : l'admin peut fermer le site (table site_settings) */
+async function checkSite(){
+  if(!window.supabase||SUPABASE_URL.startsWith("COLLEZ"))return;
+  try{const{data,error}=await initSb().from("site_settings").select("maintenance,message").eq("id",1).maybeSingle();
+    if(error||!data)return;$("mt").classList.toggle("hide",!data.maintenance);
+    if(data.maintenance)$("mt").innerHTML=`<div style="text-align:center;padding:24px"><div style="font-size:3.2rem">🛠️</div><h2>${t("mtTitle")}</h2><p class="mut" style="margin-top:8px;line-height:1.5">${esc(data.message||t("mtText"))}</p></div>`}catch(e){}
+}
+/* En ligne maintenant : signal de présence (prénom seulement, jamais l'e-mail) */
+function trackPresence(){
+  if(!window.supabase||SUPABASE_URL.startsWith("COLLEZ"))return;
+  try{
+    if(!pch){pch=initSb().channel("online",{config:{presence:{key:(crypto.randomUUID?crypto.randomUUID():String(Math.random()))}}});pch.subscribe(st=>{if(st==="SUBSCRIBED")trackPresence()});return}
+    pch.track({logged:!!user,name:user?String(user.user_metadata?.full_name||user.email.split("@")[0]).split(" ")[0]:""});
+  }catch(e){}
+}
+/* Rattache le parrain après la connexion (utile pour Google). La fonction SQL claim_referral sera créée dans le SQL Pati 2. */
+function claimRef(){const c=localStorage.getItem("ref");if(!c||!window.supabase||SUPABASE_URL.startsWith("COLLEZ"))return;
+  try{initSb().rpc("claim_referral",{p_code:c}).then(({error})=>{if(!error)localStorage.removeItem("ref")})}catch(e){}}
+const refCode=()=>(REF&&REF.code)||user.id.replace(/-/g,"").slice(0,6).toUpperCase();
+async function loadRef(){
+  if(!user||!window.supabase||SUPABASE_URL.startsWith("COLLEZ"))return;
+  try{const c=initSb(),p=await c.from("profiles").select("ref_code").eq("id",user.id).maybeSingle(),q=await c.from("referrals").select("premier_achat,bonus");
+    if(p.data&&!p.error&&p.data.ref_code){REF={code:p.data.ref_code,inv:0,buy:0,gain:0};
+      if(q.data&&!q.error){REF.inv=q.data.length;REF.buy=q.data.filter(x=>x.premier_achat).length;REF.gain=q.data.reduce((a,x)=>a+Number(x.bonus||0),0)}
+      if(tab==="profile")render()}}catch(e){}
+}
+const refLink=()=>location.origin+"/?ref="+refCode();
+const ref0=new URLSearchParams(location.search).get("ref");if(ref0)localStorage.setItem("ref",ref0);
+
+/* Écrans */
+const NAV=[["home","🏠"],["orders","📦"],["wallet","👛"],["profile","👤"]];
+function go(k){if(k!=="home"&&!user){openAuth();return}tab=k;render();scrollTo(0,0);if(user&&(k==="wallet"||k==="orders"))refresh()}
+function render(){
+  const d=DB(),unread=d.notifs.filter(n=>!n.r).length;
+  $("pillw").innerHTML=user?`<span class="pill">👛 ${gds(d.bal)}</span>`:"";
+  const dk=document.documentElement.dataset.theme!=="light";
+  $("right").innerHTML=`<button class="bell" id="th" aria-label="Thème">${dk?"🌙":"☀️"}</button>`+(user?`<button class="bell" id="bell" aria-label="${t("notifs")}">🔔${unread?`<i>${unread}</i>`:""}</button>`:`<button class="btn sm" id="cn">${t("connect")}</button>`);
+  $("th").onclick=()=>{const n=dk?"light":"dark";document.documentElement.dataset.theme=n;localStorage.setItem("theme",n);render()};
+  if($("bell"))$("bell").onclick=notifSheet;if($("cn"))$("cn").onclick=()=>openAuth();
+  $("nav").innerHTML=NAV.map(([k,i])=>`<button class="${tab===k?"on":""}" data-k="${k}"><i>${i}</i>${t(k)}</button>`).join("");
+  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.k));
+  $("view").innerHTML={home,orders,wallet,profile}[tab](d);bind();
+}
+function home(){
+  return `<div class="hero"><h1>${t("welcome")}</h1><p>${t("about")}</p><button class="btn" id="seeSvc">${t("seeSvc")} ↓</button></div>
+  <h2>${t("how")}</h2><div class="steps"><div class="step"><i>📝</i>${t("s1")}</div><div class="step"><i>👛</i>${t("s2")}</div><div class="step"><i>🚀</i>${t("s3")}</div></div>
+  <h2 id="svc">${t("services")}</h2><div class="grid">${PL.map(p=>`<button class="pc" data-p="${p.id}">${logo(p)}<b>${t(p.n)}</b><span>${t("from")} ${gds(Math.min(...p.packs.map(x=>x[2])))}</span></button>`).join("")}</div>${chHtml()}${legal()}`;
+}
+function orders(d){return `<h2>${t("orders")}</h2>`+(d.orders.length?d.orders.map(o=>`<div class="ord"><div class="t"><span>${esc(o.name)}</span><span class="st ${o.st}">${t("st_"+o.st)}</span></div><div class="l">${esc(o.link||"")}</div><div class="l">${gds(o.pr)}</div></div>`).join(""):`<div class="empty">📦<br>${t("noOrd")}</div>`)}
+const TL={dep:"dep",ret:"ret",out:"tOut","in":"tIn",bon:"tBon"};
+function wallet(d){
+  return `<div class="bal"><span>${t("balance")}</span><b>${gds(d.bal)}</b><div class="three"><button class="btn" data-mo="dep">＋ ${t("dep")}</button><button class="btn" data-mo="ret">↓ ${t("ret")}</button><button class="btn" data-mo="trf">⇄ ${t("trf")}</button></div></div><h2>${t("hist")}</h2>`+
+  (d.tx.length?d.tx.map(x=>`<div class="ord"><div class="t"><span>${t(TL[x.k])} · ${gds(x.amt)}</span><span class="st ${x.st}">${t("st_"+x.st)}</span></div>${x.fee?`<div class="l">${t("fee")} : ${gds(x.fee)} · ${t("recv")} : ${gds(x.net)}</div>`:""}<div class="l">${esc(x.m||"")} ${esc(x.num||"")} · ${new Date(x.at).toLocaleDateString("fr-FR")}</div></div>`).join(""):`<div class="empty">👛<br>${t("noOrd")}</div>`);
+}
+function profile(d){
+  const n=user.user_metadata?.full_name||user.email.split("@")[0],r=REF||d.ref;
+  return `<div class="card" style="text-align:center">${d.av?`<img class="av" src="${d.av}" alt="">`:`<div class="av">👤</div>`}<button class="link" id="ph" style="margin:0 0 8px">📷 ${t("photo")}</button><h2 style="margin:4px 0 2px">${esc(n)}</h2><div class="mut">${esc(user.email)}</div></div>
+  <h2>🎁 ${t("invite")}</h2><div class="card"><p class="mut">${t("refTxt")}</p><label>${t("refLink")}</label><input readonly value="${refLink()}">
+  <div class="three"><button class="btn sm" id="rc" style="flex:1">${t("copy")}</button><button class="btn sm" id="rs" style="flex:1">${t("share")}</button></div>
+  <div class="steps"><div class="step"><b>${r.inv}</b><br>${t("inv1")}</div><div class="step"><b>${r.buy}</b><br>${t("inv2")}</div><div class="step"><b>${r.gain}</b><br>${t("inv3")}</div></div></div>
+  <a class="btn alt" style="text-decoration:none;margin-top:16px" href="https://whatsapp.com/channel/0029VbCc9xeKAwEkbjAMHr0I" target="_blank" rel="noopener">📢 ${t("joinCh")}</a>
+  <button class="btn" id="ct" style="margin-top:10px">💬 ${t("contact")}</button>
+  <h2>${t("lang")}</h2><div class="seg"><button data-lg="fr" class="${lang==="fr"?"on":""}">🇫🇷 Français</button><button data-lg="ht" class="${lang==="ht"?"on":""}">🇭🇹 Kreyòl</button></div>
+  <button class="btn alt" id="out" style="margin-top:22px">⎋ ${t("logout")}</button>`;
+}
+function bind(){
+  const q=s=>document.querySelectorAll(s);
+  q("[data-cb]").forEach(b=>{const i=$("cw"+b.dataset.cb),ok=()=>/^[+\d\s]{8,}$/.test(i.value.trim());i.oninput=()=>{b.disabled=!ok()};
+    b.onclick=async()=>{if(!user)return openAuth();if(!ok())return toast(t("badWa"),1);b.disabled=true;
+      try{const{error}=await initSb().rpc("buy_channel",{p_channel:+b.dataset.cb,p_whatsapp:i.value.trim()});if(error)throw error;
+        sheet(`<div style="text-align:center;padding:10px 0"><div style="font-size:3rem">✅</div><p style="margin-top:8px;line-height:1.5">${t("buyOk2")}</p></div>`);await loadCh();await refresh()}
+      catch(e){toast(rpcErr(e),1);b.disabled=false}}});
+  if($("seeSvc"))$("seeSvc").onclick=()=>$("svc").scrollIntoView({behavior:"smooth"});
+  q("[data-p]").forEach(b=>b.onclick=()=>svcSheet(PL.find(p=>p.id===b.dataset.p)));
+  q("[data-mo]").forEach(b=>b.onclick=()=>({dep:depSheet,ret:retSheet,trf:trfSheet})[b.dataset.mo]());
+  q("[data-lg]").forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.setItem("lang",lang);render()});
+  if($("ph"))$("ph").onclick=()=>$("file").click();
+  if($("ct"))$("ct").onclick=contactSheet;
+  if($("rc"))$("rc").onclick=()=>copy(refLink());
+  if($("rs"))$("rs").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(t("refTxt")+" "+refLink()),"_blank");
+  if($("out"))$("out").onclick=async()=>{if(initSb())await sb.auth.signOut();sessionStorage.removeItem("w");REF=null;user=null;tab="home";render()};
+}
+$("file").onchange=e=>{
+  const f=e.target.files[0];if(!f||!user)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=256,m=Math.min(im.width,im.height);c.width=c.height=s;
+    c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);const u=c.toDataURL("image/jpeg",.85);localStorage.setItem("av_"+user.id,u);CACHE.av=u;render()};im.src=r.result};
+  r.readAsDataURL(f);e.target.value="";
+};
+function sheet(h){$("sheet").innerHTML=h+`<button class="btn alt" id="close">${t("close")}</button>`;$("modal").classList.remove("hide");$("close").onclick=()=>$("modal").classList.add("hide")}
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.add("hide")};
+const done=m=>{$("modal").classList.add("hide");toast("✅ "+m);render()};
+
+/* Services : boost + formations */
+function svcSheet(p){
+  let sel=0;const frm=p.form;
+  sheet(`<div style="text-align:center">${logo(p)}<h2 style="margin:8px 0 4px">${t(p.n)}</h2><p class="mut">${t(p.d)}</p></div>
+  ${frm?(p.opts?`<label>${t("opt")}</label><select id="op">${p.opts.map(o=>`<option>${o}</option>`).join("")}</select>`:""):`<h2>${t("choose")}</h2>
+  ${p.packs.map((k,i)=>`<button class="pack" data-i="${i}">${pk(k)} <span>${gds(k[2])}</span></button>`).join("")}
+  <label id="ll"></label><input id="lk" inputmode="url"><div id="vw" class="hide"><label>${t("voteOpt")}</label><input id="vo"></div>`}
+  ${frm?`<label>${t("waNum")}</label><input id="wa" inputmode="tel" placeholder="${t("pNum")}">`:""}
+  <p class="mut" style="margin-top:10px">⏱ ${frm?t("f30"):t("deliv")}</p><button class="btn" id="ok"></button>`);
+  const okWa=()=>/^[+\d\s]{8,}$/.test($("wa").value.trim());
+  const upd=()=>{const k=p.packs[sel];$("ok").textContent=`${t(frm?"buy":"order")} · ${gds(k[2])}`;if(frm){$("ok").disabled=!okWa();return}
+    document.querySelectorAll(".pack").forEach((b,i)=>b.classList.toggle("on",i===sel));
+    $("ll").textContent=t(k[0]==="fol"?"linkAcc":k[0]==="vot"?"linkCh":"linkVid");$("lk").placeholder=k[0]==="fol"||k[0]==="vot"?p.ph:"https://";$("vw").classList.toggle("hide",k[0]!=="vot")};
+  upd();if(frm)$("wa").oninput=upd;document.querySelectorAll(".pack").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;upd()});
+  $("ok").onclick=async()=>{
+    if(!user){$("modal").classList.add("hide");openAuth();return}
+    const k=p.packs[sel];let link="",w="",name;
+    if(!frm){link=$("lk").value.trim();const vo=$("vo").value.trim();
+      if(!/^https?:\/\/.{4,}/i.test(link)||(k[0]==="vot"&&!vo))return toast(t("badLink"),1);
+      if(k[0]==="vot")link+=" | "+vo;name=`${pk(k)} ${t(p.n)}`}
+    else{if(!okWa())return toast(t("badWa"),1);w=$("wa").value.trim();name=t(p.n)+(p.opts?" - "+$("op").value:"")}
+    if(DB().bal<k[2])return toast(t("noFunds"),1);
+    const code=frm?(p.id==="bn"?"frm_bananito":"frm_carte"):`${p.id}_${k[0]}_${k[1]}`;
+    $("ok").disabled=true;
+    const{error}=await initSb().rpc("place_order",{p_code:code,p_name:name,p_link:link,p_whatsapp:w});
+    if(error){toast(rpcErr(error),1);$("ok").disabled=false;return}
+    await refresh();
+    if(frm)sheet(`<div style="text-align:center;padding:10px 0"><div style="font-size:3rem">✅</div><p style="margin-top:8px;line-height:1.5">${t(p.opts?"buyOk2":"buyOk1")}</p></div>`);
+    else{$("modal").classList.add("hide");toast("✅ "+t("ordOk"));tab="orders";render()}
+  };
+}
+/* Wallet : dépôt, retrait, transfert */
+function depSheet(){
+  sheet(`<h2 style="margin-top:0">${t("dep")}</h2><p class="mut">${t("minDep")}</p><label>${t("amount")}</label><input id="am" type="number" inputmode="numeric" placeholder="${t("pAmt")}">
+  <label>${t("method")}</label><select id="me"><option>NatCash</option><option>MonCash</option></select>
+  <label>${t("sendTo")}</label><div class="numrow"><b id="nb"></b><button class="btn sm" id="cp">${t("copy")}</button></div>
+  <label>${t("sender")}</label><input id="nu" inputmode="tel" placeholder="${t("pNum")}"><label>${t("tid")}</label><input id="ti" placeholder="Ex : 1234567890"><button class="btn" id="ok">${t("envoyer")}</button>`);
+  const u=()=>{$("nb").textContent=NUM[$("me").value]};u();$("me").onchange=u;$("cp").onclick=()=>copy(NUM[$("me").value]);
+  $("ok").onclick=async()=>{const amt=+$("am").value,num=$("nu").value.trim(),ti=$("ti").value.trim();
+    if(!(amt>=50))return toast(t("eMin"),1);if(!num||!ti)return toast(t("badAmt"),1);
+    $("ok").disabled=true;const{error}=await initSb().rpc("request_deposit",{p_amount:amt,p_method:$("me").value,p_num:num,p_tid:ti});
+    if(error){toast(rpcErr(error),1);$("ok").disabled=false;return}
+    await refresh();done(t("recOk"))};
+}
+function retSheet(){
+  sheet(`<h2 style="margin-top:0">${t("ret")}</h2><p class="mut">${t("retRule")}</p><label>${t("amount")}</label><input id="am" type="number" inputmode="numeric" placeholder="${t("pAmt")}">
+  <label>${t("method")}</label><select id="me"><option>NatCash</option><option>MonCash</option></select><label>${t("rcvNum")}</label><input id="nu" inputmode="tel" placeholder="${t("pNum")}">
+  <div class="card" style="margin-top:12px"><p>⚠️ ${t("fee20")}</p><p class="mut" id="calc" style="margin-top:6px"></p></div>
+  <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="ac" style="width:20px;height:20px"> ${t("accept")}</label><button class="btn" id="ok" disabled>${t("send")}</button>`);
+  const u=()=>{const a=+$("am").value||0;$("calc").textContent=a?`${t("fee")} : ${gds(Math.round(a*.2))} · ${t("recv")} : ${gds(a-Math.round(a*.2))}`:"";$("ok").disabled=!$("ac").checked};
+  $("am").oninput=u;$("ac").onchange=u;u();
+  $("ok").onclick=async()=>{const amt=+$("am").value,num=$("nu").value.trim();
+    if(!(amt>=500&&amt<=5000))return toast(t("eRet"),1);if(!num)return toast(t("badAmt"),1);if(amt>DB().bal)return toast(t("noFunds"),1);
+    $("ok").disabled=true;const{error}=await initSb().rpc("request_withdrawal",{p_amount:amt,p_method:$("me").value,p_num:num});
+    if(error){toast(rpcErr(error),1);$("ok").disabled=false;return}
+    await refresh();done(t("wdOk"))};
+}
+function trfSheet(){
+  sheet(`<h2 style="margin-top:0">${t("trf")}</h2><label>${t("toEmail")}</label><input id="em" type="email" placeholder="${t("pEmail")}"><label>${t("amount")}</label><input id="am" type="number" inputmode="numeric" placeholder="${t("pAmt")}"><button class="btn" id="ok">${t("send")}</button>`);
+  $("ok").onclick=async()=>{const em=$("em").value.trim().toLowerCase(),amt=+$("am").value;
+    if(!/^\S+@\S+\.\S+$/.test(em)||!(amt>0))return toast(t("badAmt"),1);
+    if(em===user.email.toLowerCase())return toast(t("self"),1);
+    if(amt>DB().bal)return toast(t("noFunds"),1);
+    const c=initSb(),f=await c.rpc("find_user",{p_email:em});
+    if(f.error||!f.data)return toast(t("noUser"),1);
+    if(!confirm(t("trfTo")+" "+f.data+" ?\n"+gds(amt)))return;
+    $("ok").disabled=true;const{error}=await c.rpc("transfer_money",{p_email:em,p_amount:amt});
+    if(error){toast(rpcErr(error),1);$("ok").disabled=false;return}
+    await refresh();done(t("trfOk"))};
+}
+
+/* Contact : le client choisit une personne, le message prérempli indique qu'il vient du site */
+const CONTACTS=[["True' Alpha","50941515802"],["Stephan","50942343956"]];
+function contactSheet(){
+  const msg=encodeURIComponent(t("ctMsg")+" "+(user?user.email:""));
+  sheet(`<h2 style="margin-top:0">💬 ${t("contact")}</h2><p class="mut">${t("ctPick")}</p><div style="height:10px"></div>`+
+  CONTACTS.map(([n,p])=>`<a class="pack" style="text-decoration:none" href="https://wa.me/${p}?text=${msg}" target="_blank" rel="noopener">${esc(n)} <span>WhatsApp ›</span></a>`).join(""));
+}
+/* Cloche */
+function notifSheet(){
+  const draw=()=>{const d=DB();
+    sheet(`<h2 style="margin-top:0">🔔 ${t("notifs")}</h2><div class="three"><button class="btn sm alt" id="ra" style="flex:1">${t("readAll")}</button><button class="btn sm alt" id="da" style="flex:1">${t("delAll")}</button></div><div style="height:12px"></div>`+
+    (d.notifs.length?d.notifs.map(n=>`<div class="ord" style="${n.r?"opacity:.6":""}"><div class="t">${esc(n.m)}</div><div class="l">${new Date(n.at).toLocaleString("fr-FR")}</div></div>`).join(""):`<div class="empty">${t("noNotif")}</div>`));
+    $("ra").onclick=async()=>{await initSb().from("notifications").update({lu:true}).eq("user_id",user.id);await refresh();draw()};
+    $("da").onclick=async()=>{await initSb().from("notifications").delete().eq("user_id",user.id);await refresh();draw()};};
+  draw();
+}
+const gLogin=async()=>{if(!initSb())return;const{error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin}});if(error)say(error)};
+function forgotFail(){$("am2").className="msg err";$("am2").innerHTML=esc(t("eForgot"))+`<button class="btn gbtn" id="g2" type="button">G&nbsp; ${esc(t("google"))}</button>`;$("g2").onclick=gLogin}
+/* Connexion (fenêtre qui s'ouvre sur demande) */
+function openAuth(m){
+  mode=m||"login";const f=mode==="forgot",r=mode==="reset";
+  sheet(`<div style="text-align:center"><div class="brand"><b>Boost Ayiti</b></div></div><div style="height:12px"></div>
+  ${f||r?"":`<div class="tabs"><button data-m="login" class="${mode==="login"?"on":""}">${t("login")}</button><button data-m="signup" class="${mode==="signup"?"on":""}">${t("signup")}</button></div>
+  <button class="btn gbtn" id="gbtn" type="button">G&nbsp; ${t("google")}</button><div class="or">${t("orMail")}</div>`}
+  <form id="af">${mode==="signup"?`<label>${t("name")}</label><input id="an" placeholder="${t("pName")}" autocomplete="name">`:""}
+  ${r?"":`<label>${t("email")}</label><input id="ae" type="email" required placeholder="${t("pEmail")}" autocomplete="email">`}
+  ${f?"":`<label>${t(r?"newPass":"pass")}</label><div class="pw"><input id="ap" type="password" minlength="6" required placeholder="${t("pPass")}" autocomplete="${mode==="login"?"current-password":"new-password"}"><button type="button" id="eye">👁 ${t("show")}</button></div>`}
+  <button class="btn" id="as">${t({login:"go",signup:"mk",forgot:"snd",reset:"newPass"}[mode])}</button></form>
+  ${mode==="login"?`<button class="link" id="fg">${t("forgot")}</button>`:""}${f?`<button class="link" id="bk">${t("back")}</button>`:""}${mode==="signup"?legal():""}<div class="msg" id="am2"></div>`);
+  $("close").onclick=()=>$("modal").classList.add("hide");
+  if($("eye"))$("eye").onclick=()=>{const h=$("ap").type==="password";$("ap").type=h?"text":"password";$("eye").textContent="👁 "+t(h?"hide":"show")};
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>openAuth(b.dataset.m));
+  if($("fg"))$("fg").onclick=()=>openAuth("forgot");if($("bk"))$("bk").onclick=()=>openAuth("login");
+  if($("gbtn"))$("gbtn").onclick=gLogin;
+  $("af").onsubmit=async e=>{e.preventDefault();if(!initSb())return;$("as").disabled=true;
+    const em=$("ae")?$("ae").value.trim():"",pw=$("ap")?$("ap").value:"";
+    try{
+      if(mode==="login"){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+      else if(mode==="signup"){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:$("an").value.trim(),ref:localStorage.getItem("ref")||null},emailRedirectTo:location.origin}});if(error)throw error;if(!data.session)ok(t("created"))}
+      else if(mode==="forgot"){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin});if(error)throw error;ok(t("sent"))}
+      else{const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;ok(t("changed"));setTimeout(()=>$("modal").classList.add("hide"),1200)}
+    }catch(x){mode==="forgot"?forgotFail():say(x)}
+    $("as").disabled=false};
+}
+const ok=m=>{$("am2").textContent=m;$("am2").className="msg ok"};
+function say(e){const x=(e.message||"").toLowerCase();$("am2").textContent=x.includes("rate limit")||x.includes("too many")?t("eRate"):x.includes("invalid login")?t("eBad"):x.includes("already")?t("eDup"):x.includes("not confirmed")?t("eConf"):t("eGen");$("am2").className="msg err"}
+
+/* Démarrage */
+function setUser(s){
+  const was=user;user=s?s.user:null;
+  if(user&&!was){$("modal").classList.add("hide");claimRef();subscribeRT();
+    if(!sessionStorage.getItem("w")){sessionStorage.setItem("w","1");setTimeout(()=>toast("🔔 "+t("welcomeN")),400)}}
+  if(!user){stopRT();CACHE=EMPTY()}
+  render();trackPresence();if(user){refresh()}
+}
+let started=false;
+function boot(){
+  if(started||!window.supabase||SUPABASE_URL.startsWith("COLLEZ"))return;started=true;initSb();loadCh();checkSite();setInterval(checkSite,30000);trackPresence();setInterval(()=>{if(user)refresh()},45000);
+  sb.auth.getSession().then(({data})=>{setUser(data.session);if(!data.session&&ref0)openAuth("signup")});
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY"){openAuth("reset");return}setUser(s)});
+}
+function loadLib(u){
+  if(window.supabase||!u.length){boot();return}
+  const s=document.createElement("script");s.src=u[0];s.onload=boot;s.onerror=()=>loadLib(u.slice(1));document.head.appendChild(s);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&user)refresh()});
+window.addEventListener("error",e=>toast("Erreur : "+e.message,1));
+render();
+loadLib(["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js","https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"]);
+</script>
+</body>
+</html>
